@@ -1,0 +1,126 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/scripts/core/Planet.gd" id="1_planet_script"]
+[ext_resource type="PackedScene" path="res://game/scenes/player/Player.tscn" id="2_player_scene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_takeoff_area"]
+size = Vector2(360, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_large"]
+size = Vector2(64, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_small"]
+size = Vector2(42, 34)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font_size = 24
+font_color = Color(1, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0.04, 0.04, 0.05, 1)
+
+[node name="Planet" type="Node2D"]
+script = ExtResource("1_planet_script")
+
+[node name="Sky" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.137255, 0.14902, 0.2, 1)
+
+[node name="Ground" type="Polygon2D" parent="."]
+color = Color(0.482353, 0.376471, 0.266667, 1)
+polygon = PackedVector2Array(-700, 180, 980, 160, 980, 760, -700, 760)
+
+[node name="GroundHighlight" type="Polygon2D" parent="."]
+color = Color(0.619608, 0.505882, 0.352941, 1)
+polygon = PackedVector2Array(-560, 210, 720, 196, 880, 300, -650, 324)
+
+[node name="LandingPad" type="Polygon2D" parent="."]
+color = Color(0.333333, 0.34902, 0.368627, 1)
+polygon = PackedVector2Array(294, 224, 650, 224, 716, 336, 230, 336)
+
+[node name="LandingPadStripe" type="Polygon2D" parent="."]
+color = Color(0.94902, 0.768627, 0.286275, 1)
+polygon = PackedVector2Array(390, 262, 554, 262, 576, 298, 368, 298)
+
+[node name="RockLarge" type="StaticBody2D" parent="."]
+position = Vector2(-270, 310)
+
+[node name="Visual" type="Polygon2D" parent="RockLarge"]
+color = Color(0.25098, 0.239216, 0.235294, 1)
+polygon = PackedVector2Array(-38, 18, -20, -28, 28, -20, 44, 14, 10, 34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RockLarge"]
+shape = SubResource("RectangleShape2D_rock_large")
+
+[node name="RockSmallA" type="StaticBody2D" parent="."]
+position = Vector2(-92, 396)
+
+[node name="Visual" type="Polygon2D" parent="RockSmallA"]
+color = Color(0.301961, 0.286275, 0.27451, 1)
+polygon = PackedVector2Array(-24, 12, -10, -18, 20, -10, 26, 16, 2, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RockSmallA"]
+shape = SubResource("RectangleShape2D_rock_small")
+
+[node name="RockSmallB" type="StaticBody2D" parent="."]
+position = Vector2(770, 408)
+
+[node name="Visual" type="Polygon2D" parent="RockSmallB"]
+color = Color(0.301961, 0.286275, 0.27451, 1)
+polygon = PackedVector2Array(-24, 12, -12, -16, 18, -18, 28, 10, 4, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RockSmallB"]
+shape = SubResource("RectangleShape2D_rock_small")
+
+[node name="ParkedShip" type="Node2D" parent="."]
+position = Vector2(474, 236)
+
+[node name="ShipShadow" type="Polygon2D" parent="ParkedShip"]
+color = Color(0.04, 0.04, 0.05, 0.34)
+polygon = PackedVector2Array(-92, 78, 92, 78, 126, 108, -126, 108)
+
+[node name="LeftWing" type="Polygon2D" parent="ParkedShip"]
+color = Color(0.254902, 0.321569, 0.415686, 1)
+polygon = PackedVector2Array(-26, -6, -120, 42, -34, 58)
+
+[node name="RightWing" type="Polygon2D" parent="ParkedShip"]
+color = Color(0.254902, 0.321569, 0.415686, 1)
+polygon = PackedVector2Array(26, -6, 120, 42, 34, 58)
+
+[node name="Hull" type="Polygon2D" parent="ParkedShip"]
+color = Color(0.635294, 0.713725, 0.815686, 1)
+polygon = PackedVector2Array(0, -82, 46, -8, 32, 72, -32, 72, -46, -8)
+
+[node name="Cockpit" type="Polygon2D" parent="ParkedShip"]
+color = Color(0.219608, 0.780392, 0.905882, 1)
+polygon = PackedVector2Array(0, -48, 24, -6, 0, 18, -24, -6)
+
+[node name="TakeoffArea" type="Area2D" parent="ParkedShip"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParkedShip/TakeoffArea"]
+shape = SubResource("RectangleShape2D_takeoff_area")
+
+[node name="Player" parent="." instance=ExtResource("2_player_scene")]
+position = Vector2(650, 330)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="TitleLabel" type="Label" parent="UI"]
+anchor_right = 1.0
+offset_top = 22.0
+offset_bottom = 68.0
+text = "Planeta Alpha"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="UI"]
+visible = false
+anchor_right = 1.0
+offset_top = 76.0
+offset_bottom = 122.0
+text = "Pressione E para decolar"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1

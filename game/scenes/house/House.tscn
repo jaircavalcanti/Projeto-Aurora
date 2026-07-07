@@ -1,0 +1,130 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://game/scenes/ship/Ship.tscn" id="1_ship_scene"]
+[ext_resource type="Script" path="res://game/scripts/core/House.gd" id="2_house_script"]
+[ext_resource type="PackedScene" path="res://game/scenes/player/Player.tscn" id="3_player_scene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_wall"]
+size = Vector2(704, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side_wall"]
+size = Vector2(32, 512)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_wall"]
+size = Vector2(288, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hangar_top"]
+size = Vector2(360, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hangar_side"]
+size = Vector2(28, 190)
+
+[node name="House" type="Node2D"]
+script = ExtResource("2_house_script")
+
+[node name="GrassTerrain" type="Polygon2D" parent="."]
+color = Color(0.282353, 0.505882, 0.258824, 1)
+polygon = PackedVector2Array(-1000, -760, 1000, -760, 1000, 760, -1000, 760)
+
+[node name="GrassPatchDark" type="Polygon2D" parent="."]
+color = Color(0.219608, 0.407843, 0.215686, 1)
+polygon = PackedVector2Array(-920, 300, 900, 180, 920, 760, -920, 760)
+
+[node name="Hangar" type="Node2D" parent="."]
+position = Vector2(560, -110)
+
+[node name="ConcretePad" type="Polygon2D" parent="Hangar"]
+color = Color(0.447059, 0.47451, 0.505882, 1)
+polygon = PackedVector2Array(-210, -150, 210, -150, 210, 150, -210, 150)
+
+[node name="HangarBody" type="StaticBody2D" parent="Hangar"]
+
+[node name="BodyVisual" type="Polygon2D" parent="Hangar/HangarBody"]
+color = Color(0.345098, 0.384314, 0.45098, 1)
+polygon = PackedVector2Array(-160, -95, 160, -95, 160, 95, -160, 95)
+
+[node name="RoofVisual" type="Polygon2D" parent="Hangar/HangarBody"]
+color = Color(0.203922, 0.25098, 0.329412, 1)
+polygon = PackedVector2Array(-180, -115, 180, -115, 160, -70, -160, -70)
+
+[node name="DoorVisual" type="Polygon2D" parent="Hangar/HangarBody"]
+color = Color(0.12549, 0.14902, 0.2, 1)
+polygon = PackedVector2Array(-62, 10, 62, 10, 62, 95, -62, 95)
+
+[node name="TopCollision" type="CollisionShape2D" parent="Hangar/HangarBody"]
+position = Vector2(0, -104)
+shape = SubResource("RectangleShape2D_hangar_top")
+
+[node name="LeftCollision" type="CollisionShape2D" parent="Hangar/HangarBody"]
+position = Vector2(-174, 0)
+shape = SubResource("RectangleShape2D_hangar_side")
+
+[node name="RightCollision" type="CollisionShape2D" parent="Hangar/HangarBody"]
+position = Vector2(174, 0)
+shape = SubResource("RectangleShape2D_hangar_side")
+
+[node name="Ship" parent="Hangar" instance=ExtResource("1_ship_scene")]
+position = Vector2(0, 28)
+
+[node name="HouseFloor" type="Polygon2D" parent="."]
+color = Color(0.686275, 0.592157, 0.443137, 1)
+polygon = PackedVector2Array(-320, -220, 320, -220, 320, 220, -320, 220)
+
+[node name="DoorThreshold" type="Polygon2D" parent="."]
+color = Color(0.776471, 0.635294, 0.407843, 1)
+polygon = PackedVector2Array(-64, 220, 64, 220, 64, 282, -64, 282)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -236)
+
+[node name="Visual" type="Polygon2D" parent="Walls/TopWall"]
+color = Color(0.458824, 0.32549, 0.235294, 1)
+polygon = PackedVector2Array(-352, -16, 352, -16, 352, 16, -352, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall"]
+shape = SubResource("RectangleShape2D_top_wall")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-336, 0)
+
+[node name="Visual" type="Polygon2D" parent="Walls/LeftWall"]
+color = Color(0.458824, 0.32549, 0.235294, 1)
+polygon = PackedVector2Array(-16, -256, 16, -256, 16, 256, -16, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(336, 0)
+
+[node name="Visual" type="Polygon2D" parent="Walls/RightWall"]
+color = Color(0.458824, 0.32549, 0.235294, 1)
+polygon = PackedVector2Array(-16, -256, 16, -256, 16, 256, -16, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="BottomWallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-208, 236)
+
+[node name="Visual" type="Polygon2D" parent="Walls/BottomWallLeft"]
+color = Color(0.458824, 0.32549, 0.235294, 1)
+polygon = PackedVector2Array(-144, -16, 144, -16, 144, 16, -144, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWallLeft"]
+shape = SubResource("RectangleShape2D_bottom_wall")
+
+[node name="BottomWallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(208, 236)
+
+[node name="Visual" type="Polygon2D" parent="Walls/BottomWallRight"]
+color = Color(0.458824, 0.32549, 0.235294, 1)
+polygon = PackedVector2Array(-144, -16, 144, -16, 144, 16, -144, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWallRight"]
+shape = SubResource("RectangleShape2D_bottom_wall")
+
+[node name="Player" parent="." instance=ExtResource("3_player_scene")]
+position = Vector2(0, 80)

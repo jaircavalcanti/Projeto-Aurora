@@ -1,0 +1,33 @@
+# Godot 4 generated files
+.godot/
+.import/
+imported/
+
+# Godot export outputs
+export/
+exports/
+build/
+builds/
+*.apk
+*.aab
+*.exe
+*.x86_64
+*.zip
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.autosave
+*~
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
